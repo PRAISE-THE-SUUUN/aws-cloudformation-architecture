@@ -7,7 +7,8 @@ The infrastructure follows the principle of least privilege, making sure that co
 
 ## Architecture Highlights
 * **High Availability:** Resources are distributed across two Availability Zones (AZs) to ensure continuity in case of an AZ-level failure.
-* **Defense-in-Depth Security:** * **Public Subnets:** Application Load Balancer (ALB) and NAT Gateway.
+* **Defense-in-Depth Security:**
+  * **Public Subnets:** Application Load Balancer (ALB) and NAT Gateway.
   * **Private Subnets:** EC2 web servers, protected from direct internet exposure. Outbound traffic is routed through the NAT Gateway.
   * **Database Subnets:** The RDS MySQL instance is isolated in its own subnet group, inaccessible from the internet.
 * **Strict Traffic Routing:** Security Groups ensure the ALB only accepts HTTP traffic from the internet, EC2 instances only accept traffic from the ALB, and the RDS database only accepts queries from the EC2 instances.
